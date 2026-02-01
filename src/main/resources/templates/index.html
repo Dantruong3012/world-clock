@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>TimeZoneClock</title>
+</head>
+<body>
+<h2>Current Local Times Around the World</h2>
+
+<span>Current time in <span th:text="${city}">City Name</span>:
+        <strong th:text="${date}">Time goes here</strong>
+    </span>
+
+<form id="locale" th:action="@{/world-clock}" method="get">
+    <select name="city" onchange="document.getElementById('locale').submit()">
+
+        <option value="" th:selected="${city == null}">Select a city</option>
+
+        <option value="Asia/Ho_Chi_Minh" th:selected="${city == 'Asia/Ho_Chi_Minh'}">Ho Chi Minh</option>
+        <option value="Singapore" th:selected="${city == 'Singapore'}">Singapore</option>
+        <option value="Asia/Hong_Kong" th:selected="${city == 'Asia/Hong_Kong'}">Hong Kong</option>
+        <option value="Asia/Tokyo" th:selected="${city == 'Asia/Tokyo'}">Tokyo</option>
+        <option value="Asia/Seoul" th:selected="${city == 'Asia/Seoul'}">Seoul</option>
+        <option value="Europe/London" th:selected="${city == 'Europe/London'}">London</option>
+        <option value="Europe/Madrid" th:selected="${city == 'Europe/Madrid'}">Madrid</option>
+        <option value="America/New_York" th:selected="${city == 'America/New_York'}">New York</option>
+        <option value="Australia/Sydney" th:selected="${city == 'Australia/Sydney'}">Sydney</option>
+        <option value="Argentina/Buenos_Aires" th:selected="${city == 'Argentina/Buenos_Aires'}">Buenos Aires</option>
+    </select>
+</form>
+</body>
+</html>
